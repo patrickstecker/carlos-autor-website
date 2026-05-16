@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carlos Link-Arad – Freier Autor für Finanzen, ETFs & Altersvorsorge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark:    #0e0e0e;
+      --dark2:   #171717;
+      --dark3:   #1f1f1f;
+      --orange:  #f97316;
+      --orange-h:#fb923c;
+      --cream:   #faf6ee;
+      --cream2:  #f2ead8;
+      --white:   #ffffff;
+      --text-d:  #1a1a1a;
+      --muted-d: #6b7280;
+      --muted-l: #a3a3a3;
+      --border-d: rgba(255,255,255,0.08);
+      --border-l: #e5e0d6;
+      --r: 12px;
+      --r-lg: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Onest', system-ui, sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(14,14,14,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-d);
+    }
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-logo-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: inline-block;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+    nav ul a {
+      color: var(--muted-l);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color .18s;
+    }
+    nav ul a:hover { color: var(--white); }
+    .nav-btn {
+      background: var(--orange);
+      color: var(--white) !important;
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-weight: 700 !important;
+      font-size: 0.85rem !important;
+      transition: background .18s, transform .15s !important;
+    }
+    .nav-btn:hover { background: var(--orange-h) !important; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-orb {
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(249,115,22,.14) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-orb2 {
+      position: absolute;
+      bottom: -150px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(249,115,22,.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 64px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 22px;
+    }
+    .hero-label::before {
+      content: '';
+      width: 24px; height: 2px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+    h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    h1 .o { color: var(--orange); }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted-l);
+      max-width: 500px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 10px;
+      font-family: 'Onest', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all .18s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-orange {
+      background: var(--orange);
+      color: var(--white);
+    }
+    .btn-orange:hover { background: var(--orange-h); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(249,115,22,.35); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid var(--border-d);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.05); }
+
+    /* Hero right: stat cards */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .h-card {
+      background: var(--dark3);
+      border: 1px solid var(--border-d);
+      border-radius: var(--r-lg);
+      padding: 22px 26px;
+      transition: border-color .2s;
+    }
+    .h-card:hover { border-color: rgba(249,115,22,.3); }
+    .h-card .num {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.05em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .h-card .num span { color: var(--orange); }
+    .h-card .lbl {
+      font-size: 0.82rem;
+      color: var(--muted-l);
+      font-weight: 500;
+    }
+    .h-avail {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 22px;
+      background: rgba(249,115,22,.08);
+      border: 1px solid rgba(249,115,22,.2);
+      border-radius: var(--r);
+    }
+    .avail-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(74,222,128,.15);
+      animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+    .avail-text { font-size: 0.84rem; color: rgba(255,255,255,.7); font-weight: 500; }
+
+    /* ── LOGOS ── */
+    #logos {
+      background: var(--dark2);
+      padding: 52px 48px;
+      border-top: 1px solid var(--border-d);
+      border-bottom: 1px solid var(--border-d);
+    }
+    .logos-inner { max-width: 1180px; margin: 0 auto; }
+    .logos-label {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-l);
+      margin-bottom: 30px;
+    }
+    .logos-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo-chip {
+      background: var(--dark3);
+      border: 1px solid var(--border-d);
+      border-radius: 100px;
+      padding: 10px 22px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: rgba(255,255,255,.55);
+      white-space: nowrap;
+      transition: all .18s;
+      letter-spacing: -0.01em;
+    }
+    .logo-chip:hover {
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    /* ── CREAM SECTIONS ── */
+    .cream-section {
+      background: var(--cream);
+      color: var(--text-d);
+      padding: 110px 48px;
+    }
+    h2 {
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+    h2.light { color: var(--white); }
+    h2.dark  { color: var(--text-d); }
+    .s-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 14px;
+    }
+    .s-lead {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 580px;
+    }
+    .s-lead.light { color: var(--muted-l); }
+    .s-lead.dark  { color: #4b5563; }
+
+    /* ── ABOUT (cream) ── */
+    #about .inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 96px;
+      align-items: start;
+    }
+    .about-text p {
+      color: #374151;
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border-l);
+      border: 1px solid var(--border-l);
+      border-radius: var(--r);
+      overflow: hidden;
+      margin-top: 40px;
+    }
+    .stat-cell {
+      background: var(--cream);
+      padding: 22px 18px;
+      text-align: center;
+    }
+    .stat-n {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--text-d);
+      letter-spacing: -0.05em;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+    .stat-n span { color: var(--orange); }
+    .stat-l { font-size: 0.78rem; color: var(--muted-d); font-weight: 500; }
+
+    .about-right { display: flex; flex-direction: column; gap: 14px; }
+    .quote-card {
+      background: var(--dark);
+      border-radius: var(--r-lg);
+      padding: 36px 36px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-card::before {
+      content: '\201C';
+      font-size: 8rem;
+      color: var(--orange);
+      opacity: .15;
+      position: absolute;
+      top: -18px; left: 18px;
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+    .quote-card p {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+    .quote-by {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--orange);
+    }
+    .tl-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 18px;
+      background: var(--white);
+      border: 1px solid var(--border-l);
+      border-radius: var(--r);
+      transition: border-color .18s;
+    }
+    .tl-item:hover { border-color: var(--orange); }
+    .tl-icon {
+      width: 36px; height: 36px;
+      background: var(--cream2);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .tl-body strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-d);
+      margin-bottom: 2px;
+    }
+    .tl-body span { font-size: 0.8rem; color: var(--muted-d); }
+
+    /* ── EXPERTISE (dark) ── */
+    #expertise {
+      background: var(--dark);
+      padding: 110px 48px;
+    }
+    #expertise .inner { max-width: 1180px; margin: 0 auto; }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      gap: 32px;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .exp-card {
+      background: var(--dark3);
+      border: 1px solid var(--border-d);
+      border-radius: var(--r-lg);
+      padding: 30px 26px;
+      transition: all .22s;
+      position: relative;
+      overflow: hidden;
+    }
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(249,115,22,.07), transparent 55%);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .exp-card:hover { border-color: rgba(249,115,22,.4); transform: translateY(-3px); }
+    .exp-card:hover::before { opacity: 1; }
+    .exp-n {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: rgba(249,115,22,.4);
+      margin-bottom: 18px;
+    }
+    .exp-icon { font-size: 1.7rem; margin-bottom: 14px; display: block; }
+    .exp-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .exp-card p {
+      font-size: 0.84rem;
+      color: var(--muted-l);
+      line-height: 1.7;
+    }
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .exp-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: rgba(249,115,22,.75);
+      background: rgba(249,115,22,.08);
+      border: 1px solid rgba(249,115,22,.14);
+      border-radius: 100px;
+      padding: 3px 10px;
+    }
+
+    /* ── ZIELGRUPPEN (cream) ── */
+    #zielgruppen .inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 5fr 4fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .ziel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 40px;
+    }
+    .ziel-card {
+      background: var(--white);
+      border: 1px solid var(--border-l);
+      border-radius: var(--r-lg);
+      padding: 24px 22px;
+      transition: all .18s;
+    }
+    .ziel-card:hover { border-color: var(--orange); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(249,115,22,.1); }
+    .ziel-card-icon { font-size: 1.5rem; margin-bottom: 12px; display: block; }
+    .ziel-card h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-d);
+      margin-bottom: 5px;
+      letter-spacing: -0.01em;
+    }
+    .ziel-card p { font-size: 0.8rem; color: var(--muted-d); line-height: 1.6; }
+
+    /* Value box */
+    .value-box {
+      background: var(--dark);
+      border-radius: var(--r-lg);
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .value-box::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(249,115,22,.12), transparent 70%);
+    }
+    .value-box h3 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .val-list { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+    .val-li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,.65);
+      line-height: 1.5;
+    }
+    .val-check {
+      width: 20px; height: 20px;
+      border-radius: 6px;
+      background: rgba(249,115,22,.15);
+      border: 1px solid rgba(249,115,22,.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.62rem;
+      color: var(--orange);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── REFERENZEN (dark) ── */
+    #referenzen {
+      background: var(--dark2);
+      padding: 110px 48px;
+      border-top: 1px solid var(--border-d);
+    }
+    #referenzen .inner { max-width: 1180px; margin: 0 auto; }
+    .ref-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      gap: 32px;
+    }
+    .ref-note {
+      font-size: 0.84rem;
+      color: var(--muted-l);
+      max-width: 240px;
+      text-align: right;
+      line-height: 1.6;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .ref-card {
+      background: var(--dark3);
+      border: 1px solid var(--border-d);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      text-decoration: none;
+      display: block;
+      transition: all .22s;
+    }
+    .ref-card:hover { border-color: rgba(249,115,22,.4); transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,.3); }
+    .ref-top {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border-d);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ref-pub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+    .ref-arrow {
+      color: rgba(255,255,255,.2);
+      font-size: 0.9rem;
+      transition: color .18s, transform .18s;
+    }
+    .ref-card:hover .ref-arrow { color: var(--orange); transform: translate(3px,-3px); }
+    .ref-body { padding: 22px 22px 26px; }
+    .ref-cat {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--orange);
+      background: rgba(249,115,22,.08);
+      border-radius: 100px;
+      padding: 3px 10px;
+      margin-bottom: 12px;
+    }
+    .ref-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .ref-desc { font-size: 0.84rem; color: var(--muted-l); line-height: 1.65; }
+    .ref-card.soon { border-style: dashed; opacity: .45; }
+    .ref-cta-row { margin-top: 44px; display: flex; justify-content: center; }
+    .btn-dark-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid var(--border-d);
+    }
+    .btn-dark-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ── KONTAKT (cream) ── */
+    #kontakt {
+      background: var(--cream);
+      padding: 110px 48px;
+      text-align: center;
+    }
+    #kontakt .inner { max-width: 1180px; margin: 0 auto; }
+    #kontakt h2 { color: var(--text-d); margin-bottom: 16px; }
+    #kontakt .s-lead {
+      margin: 0 auto 52px;
+      color: #4b5563;
+    }
+    .contact-cards {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+    .cc {
+      background: var(--white);
+      border: 1px solid var(--border-l);
+      border-radius: var(--r-lg);
+      padding: 28px 36px;
+      text-decoration: none;
+      min-width: 190px;
+      text-align: center;
+      transition: all .18s;
+    }
+    .cc:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(249,115,22,.12); }
+    .cc-icon { font-size: 1.7rem; margin-bottom: 10px; display: block; }
+    .cc-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      display: block;
+      margin-bottom: 5px;
+    }
+    .cc-val { color: var(--text-d); font-size: 0.9rem; font-weight: 600; }
+    .contact-hint { font-size: 0.82rem; color: var(--muted-d); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid var(--border-d);
+    }
+    footer p { font-size: 0.8rem; color: rgba(255,255,255,.25); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,.25);
+      text-decoration: none;
+      transition: color .18s;
+    }
+    .footer-links a:hover { color: var(--orange); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav ul { display: none; }
+      #hero, .cream-section, #expertise, #referenzen, #kontakt { padding: 80px 28px; }
+      #logos { padding: 44px 28px; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-right { flex-direction: row; flex-wrap: wrap; }
+      .h-card { flex: 1; min-width: 140px; }
+      #about .inner, #zielgruppen .inner { grid-template-columns: 1fr; gap: 48px; }
+      .exp-grid { grid-template-columns: 1fr 1fr; }
+      .ref-grid { grid-template-columns: 1fr; }
+      .exp-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      #hero, .cream-section, #expertise, #referenzen, #kontakt { padding: 64px 20px; }
+      nav { padding: 0 20px; }
+      footer { padding: 24px 20px; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .ziel-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .hero-right { flex-direction: column; }
+      .ref-header { flex-direction: column; align-items: flex-start; }
+      .ref-note { text-align: left; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-dot"></span>
+    Carlos Link-Arad
+  </a>
+  <ul>
+    <li><a href="#about">Über mich</a></li>
+    <li><a href="#expertise">Themen</a></li>
+    <li><a href="#zielgruppen">Zielgruppen</a></li>
+    <li><a href="#referenzen">Referenzen</a></li>
+    <li><a href="#kontakt" class="nav-btn">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-label">Freier Autor · Finanzjournalist</div>
+      <h1>Finance-Content,<br />der <span class="o">wirklich</span><br />wirkt.</h1>
+      <p class="hero-sub">Ich schreibe über Finanzen, ETFs und Altersvorsorge — für Leser, die verstehen wollen, nicht nur konsumieren. Über 10 Jahre Branchenerfahrung. Texte, die ranken und überzeugen.</p>
+      <div class="hero-btns">
+        <a href="#kontakt" class="btn btn-orange">Zusammenarbeit anfragen →</a>
+        <a href="#referenzen" class="btn btn-outline">Artikel ansehen</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="h-card">
+        <div class="num">10<span>+</span></div>
+        <div class="lbl">Jahre Finanzbranche</div>
+      </div>
+      <div class="h-card">
+        <div class="num">5<span>+</span></div>
+        <div class="lbl">Jahre SEO & Content</div>
+      </div>
+      <div class="h-card">
+        <div class="num">6<span>+</span></div>
+        <div class="lbl">Top-Publikationen</div>
+      </div>
+      <div class="h-avail">
+        <div class="avail-dot"></div>
+        <div class="avail-text">Aktuell verfügbar für neue Projekte</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LOGOS ── -->
+<section id="logos">
+  <div class="logos-inner">
+    <p class="logos-label">Veröffentlicht in</p>
+    <div class="logos-row">
+      <span class="logo-chip">Business Insider</span>
+      <span class="logo-chip">FTD.de</span>
+      <span class="logo-chip">extraETF</span>
+      <span class="logo-chip">BTC-Echo</span>
+      <span class="logo-chip">unternehmer.de</span>
+      <span class="logo-chip">Tim Schäfer Media</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about" class="cream-section">
+  <div class="inner">
+    <div class="about-text">
+      <span class="s-tag">Über mich</span>
+      <h2 class="dark">Analyst.<br />Finanzexperte.<br />Autor.</h2>
+      <p>Meine Karriere in der Finanzbranche begann noch während meines Wirtschaftsstudiums — als Analyst und Produktentwickler in verschiedenen FinTechs. Dieses Insiderwissen fließt direkt in meine Texte ein: präzise, praxisnah, glaubwürdig.</p>
+      <p>Heute schreibe ich als freier Autor für führende deutsche Wirtschafts- und Finanzmedien — von Business Insider über FTD.de bis zu extraETF und BTC-Echo. Meine Artikel verbinden echtes Branchenwissen mit modernem SEO-Know-how.</p>
+      <p>Ich liefere keinen Einheitsbrei. Meine Texte klingen nicht nach KI — sie klingen nach jemandem, der die Finanzbranche von innen kennt.</p>
+      <div class="stats-row">
+        <div class="stat-cell">
+          <div class="stat-n">10<span>+</span></div>
+          <div class="stat-l">Jahre Finanzbranche</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-n">5<span>+</span></div>
+          <div class="stat-l">Jahre SEO & Content</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-n">6<span>+</span></div>
+          <div class="stat-l">Publikationen</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="quote-card">
+        <p>Meine Vision: Unternehmertum und Finanzen zum Teil unserer DNA machen.</p>
+        <div class="quote-by">— Carlos Link-Arad</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-icon">🎓</div>
+        <div class="tl-body">
+          <strong>Wirtschaftsstudium → Finanzbranche</strong>
+          <span>Seit dem letzten Semester als Analyst & Autor aktiv</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-icon">🏦</div>
+        <div class="tl-body">
+          <strong>Produktentwickler in FinTechs</strong>
+          <span>Erfahrung in Finanz- und Private Equity Unternehmen</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-icon">✍️</div>
+        <div class="tl-body">
+          <strong>Freier Autor für Top-Finanzmedien</strong>
+          <span>Business Insider, FTD.de, extraETF und weitere</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERTISE ── -->
+<section id="expertise">
+  <div class="inner">
+    <div class="exp-header">
+      <div>
+        <span class="s-tag">Themen & Expertise</span>
+        <h2 class="light">Was ich schreibe.</h2>
+        <p class="s-lead light">Kein Einheitsbrei — sondern Finanzinhalte mit echtem Tiefgang, fundiert durch jahrelange Praxiserfahrung.</p>
+      </div>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-n">01</div>
+        <span class="exp-icon">📊</span>
+        <h3>ETFs & Geldanlage</h3>
+        <p>ETF-Selektion, Rebalancing, Anlegerpsychologie und typische Fehler — erklärt für Leser, die tatsächlich handeln wollen.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">ETF-Selektion</span>
+          <span class="exp-tag">Portfolioaufbau</span>
+          <span class="exp-tag">Indexfonds</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-n">02</div>
+        <span class="exp-icon">🏛️</span>
+        <h3>Altersvorsorge</h3>
+        <p>Gesetzliche Rente, bAV, private Vorsorge — das komplexe Vorsorgesystem praxisnah erklärt für verschiedene Zielgruppen.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Riester / Rürup</span>
+          <span class="exp-tag">bAV</span>
+          <span class="exp-tag">PKV</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-n">03</div>
+        <span class="exp-icon">💳</span>
+        <h3>Persönliche Finanzen</h3>
+        <p>Budgeting, Sparen, Versicherungen, Freelancer-Finanzen — nahbar, ehrlich und mit persönlicher Erfahrung unterlegt.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Budgeting</span>
+          <span class="exp-tag">Freelancer-Finanzen</span>
+          <span class="exp-tag">Versicherungen</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-n">04</div>
+        <span class="exp-icon">🏦</span>
+        <h3>FinTech & Banking</h3>
+        <p>Neobanken, digitale Finanzprodukte und App-Vergleiche — mit echtem Insider-Wissen aus der FinTech-Branche.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Neobanken</span>
+          <span class="exp-tag">FinTech-Apps</span>
+          <span class="exp-tag">Krypto</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-n">05</div>
+        <span class="exp-icon">🤖</span>
+        <h3>KI in der Finanzwelt</h3>
+        <p>KI-Agenten, Robo-Advisor und Automation im Banking — journalistisch begleitet mit dem Blick für das Wesentliche.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">KI-Agenten</span>
+          <span class="exp-tag">Robo-Advisor</span>
+          <span class="exp-tag">RegTech</span>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-n">06</div>
+        <span class="exp-icon">📈</span>
+        <h3>SEO-Content & Strategie</h3>
+        <p>Über 5 Jahre SEO-Erfahrung im Finance-Bereich — Content, der E-E-A-T-Standards erfüllt und gefunden wird.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Finance-SEO</span>
+          <span class="exp-tag">E-E-A-T</span>
+          <span class="exp-tag">GEO / AI-Search</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ZIELGRUPPEN ── -->
+<section id="zielgruppen" class="cream-section">
+  <div class="inner">
+    <div>
+      <span class="s-tag">Für wen ich schreibe</span>
+      <h2 class="dark">Der richtige Autor<br />für Ihre Redaktion.</h2>
+      <p class="s-lead dark">Ob Fachmagazin, Content-Blog oder institutioneller Anbieter — ich liefere Texte, die zu Ihrer Zielgruppe und Ihren SEO-Zielen passen.</p>
+      <div class="ziel-grid">
+        <div class="ziel-card">
+          <span class="ziel-card-icon">📖</span>
+          <h3>Finanz- & Wirtschaftsmagazine</h3>
+          <p>Recherchierte Artikel, Analysen & Kolumnen für Print & Online</p>
+        </div>
+        <div class="ziel-card">
+          <span class="ziel-card-icon">✍️</span>
+          <h3>Finance-Blogs & Ratgeber</h3>
+          <p>SEO-optimierter Content mit Tiefgang — für organischen Traffic</p>
+        </div>
+        <div class="ziel-card">
+          <span class="ziel-card-icon">💡</span>
+          <h3>FinTechs & digitale Anbieter</h3>
+          <p>Produktnahe Inhalte, Vergleiche & Thought-Leadership</p>
+        </div>
+        <div class="ziel-card">
+          <span class="ziel-card-icon">🏛️</span>
+          <h3>Vermögensverwalter & Banken</h3>
+          <p>Fachliche Inhalte für Investoren, Berater und Compliance-Teams</p>
+        </div>
+      </div>
+    </div>
+    <div class="value-box">
+      <h3>Was Sie von mir bekommen</h3>
+      <ul class="val-list">
+        <li class="val-li"><div class="val-check">✓</div>Tiefes Finanzwissen aus über 10 Jahren Praxis</li>
+        <li class="val-li"><div class="val-check">✓</div>SEO-Kompetenz in umkämpften Finance-Keywords</li>
+        <li class="val-li"><div class="val-check">✓</div>E-E-A-T & AI-Search (GEO) Erfahrung</li>
+        <li class="val-li"><div class="val-check">✓</div>Flexible Formate: Ratgeber, Kolumne, Whitepaper</li>
+        <li class="val-li"><div class="val-check">✓</div>Zuverlässige Lieferung & direkte Kommunikation</li>
+        <li class="val-li"><div class="val-check">✓</div>Nachweisliche Platzierungen in führenden Medien</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── REFERENZEN ── -->
+<section id="referenzen">
+  <div class="inner">
+    <div class="ref-header">
+      <div>
+        <span class="s-tag">Ausgewählte Artikel</span>
+        <h2 class="light">Zuletzt<br />veröffentlicht.</h2>
+      </div>
+      <p class="ref-note">Weitere Artikel und Themen auf Anfrage erhältlich.</p>
+    </div>
+    <div class="ref-grid">
+
+      <a class="ref-card" href="https://www.businessinsider.de/wirtschaft/finanzen/wie-ich-mich-als-freelancer-finanziell-absichere-meine-beste-tipps/" target="_blank" rel="noopener">
+        <div class="ref-top">
+          <span class="ref-pub">Business Insider</span>
+          <span class="ref-arrow">↗</span>
+        </div>
+        <div class="ref-body">
+          <span class="ref-cat">Persönliche Finanzen</span>
+          <div class="ref-title">Wie ich mich als Freelancer finanziell absichere: Meine besten Praxis-Tipps</div>
+          <p class="ref-desc">Kluge Rücklagen und strategische Investments aus fünf Jahren Selbstständigkeit.</p>
+        </div>
+      </a>
+
+      <a class="ref-card" href="https://www.businessinsider.de/wirtschaft/finanzen/drei-gruende-warum-ich-derzeit-nicht-in-aktien-und-etfs-investieren-werde/" target="_blank" rel="noopener">
+        <div class="ref-top">
+          <span class="ref-pub">Business Insider</span>
+          <span class="ref-arrow">↗</span>
+        </div>
+        <div class="ref-body">
+          <span class="ref-cat">ETFs & Geldanlage</span>
+          <div class="ref-title">Drei Gründe, warum ich aktuell nicht in Aktien und ETFs investiere</div>
+          <p class="ref-desc">Ein ehrlicher Blick auf die eigene Anlagestrategie — und was stattdessen passiert.</p>
+        </div>
+      </a>
+
+      <a class="ref-card" href="https://timschaefermedia.com/etf-auswahl-5-kriterien-die-anleger-pruefen-sollten/" target="_blank" rel="noopener">
+        <div class="ref-top">
+          <span class="ref-pub">Tim Schäfer Media</span>
+          <span class="ref-arrow">↗</span>
+        </div>
+        <div class="ref-body">
+          <span class="ref-cat">ETFs</span>
+          <div class="ref-title">ETF-Auswahl: 5 Kriterien, die Anleger prüfen sollten</div>
+          <p class="ref-desc">Welche Faktoren wirklich über den richtigen ETF entscheiden — praxisnah für Einsteiger und Erfahrene.</p>
+        </div>
+      </a>
+
+      <a class="ref-card" href="https://timschaefermedia.com/etf-fehler-diese-5-fehler-sollten-anleger-unbedingt-vermeiden-gastbeitrag-von-carlos-link-arad/" target="_blank" rel="noopener">
+        <div class="ref-top">
+          <span class="ref-pub">Tim Schäfer Media</span>
+          <span class="ref-arrow">↗</span>
+        </div>
+        <div class="ref-body">
+          <span class="ref-cat">ETFs</span>
+          <div class="ref-title">ETF-Fehler: Diese 5 Fehler sollten Anleger unbedingt vermeiden</div>
+          <p class="ref-desc">Die häufigsten ETF-Fehler — von falscher Diversifikation bis zu emotionalen Fehlentscheidungen.</p>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="ref-cta-row">
+      <a href="#kontakt" class="btn btn-dark-outline">Alle Referenzen auf Anfrage →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── KONTAKT ── -->
+<section id="kontakt">
+  <div class="inner">
+    <span class="s-tag">Kontakt</span>
+    <h2 class="dark">Bereit für guten<br />Finance-Content?</h2>
+    <p class="s-lead dark" style="margin: 0 auto 52px;">Egal ob einzelner Artikel, Content-Strategie oder langfristige Zusammenarbeit — ich freue mich auf Ihre Anfrage.</p>
+    <div class="contact-cards">
+      <a class="cc" href="mailto:carlos@beispiel.de">
+        <span class="cc-icon">✉️</span>
+        <span class="cc-label">E-Mail</span>
+        <div class="cc-val">Direkt schreiben</div>
+      </a>
+      <a class="cc" href="https://www.linkedin.com/in/carloslinkarad/" target="_blank" rel="noopener">
+        <span class="cc-icon">💼</span>
+        <span class="cc-label">LinkedIn</span>
+        <div class="cc-val">carloslinkarad</div>
+      </a>
+    </div>
+    <p class="contact-hint">Üblicherweise antworte ich innerhalb von 24 Stunden.</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 Carlos Link-Arad · Freier Finanzautor</p>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/carloslinkarad/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+</body>
+</html>
