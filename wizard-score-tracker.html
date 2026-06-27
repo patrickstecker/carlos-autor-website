@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Wizard Score Tracker</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #1a1a2e;
+      --card: #16213e;
+      --accent: #e94560;
+      --accent2: #0f3460;
+      --gold: #f5a623;
+      --text: #eaeaea;
+      --muted: #8892a4;
+      --green: #27ae60;
+      --red: #e74c3c;
+      --border: #2a3a5c;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .screen.active { display: block; }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      letter-spacing: 2px;
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 3.5rem;
+      margin-bottom: 8px;
+    }
+
+    /* Inputs */
+    .input-group {
+      margin-bottom: 14px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 1.1rem;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    input[type="number"] {
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+    input:focus { border-color: var(--accent); }
+
+    /* Buttons */
+    .btn {
+      display: block;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 16px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: opacity 0.15s, transform 0.1s;
+      -webkit-tap-highlight-color: transparent;
+      margin-top: 8px;
+    }
+    .btn:active { opacity: 0.85; transform: scale(0.98); }
+    .btn.secondary {
+      background: var(--accent2);
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 13px;
+      margin-top: 10px;
+    }
+    .btn.gold {
+      background: var(--gold);
+      color: #1a1a2e;
+    }
+    .btn.ghost {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .btn:disabled { opacity: 0.35; pointer-events: none; }
+
+    /* Player setup rows */
+    .player-inputs { margin-bottom: 20px; }
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .player-row .num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent2);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* Round header */
+    .round-header {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--border);
+    }
+    .round-info { font-size: 1.3rem; font-weight: 700; color: var(--gold); }
+    .round-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .total-bids-display {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .total-bids-display span {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    /* Player cards for input */
+    .player-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .player-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .player-name-badge {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .player-score-badge {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .player-score-badge strong {
+      color: var(--gold);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .input-col {
+      flex: 1;
+      text-align: center;
+    }
+    .input-col label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+    }
+    .stepper button {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      font-weight: bold;
+      padding: 8px 14px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.1s;
+    }
+    .stepper button:active { background: var(--accent2); }
+    .stepper .val {
+      flex: 1;
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--gold);
+    }
+
+    /* Result cards */
+    .result-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border: 1.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .result-card.success { border-color: var(--green); }
+    .result-card.fail    { border-color: var(--red); }
+
+    .result-left { flex: 1; }
+    .result-player { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .result-detail { font-size: 0.82rem; color: var(--muted); }
+    .result-points {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+    .result-card.success .result-points { color: var(--green); }
+    .result-card.fail    .result-points { color: var(--red); }
+
+    /* Scoreboard */
+    .scoreboard {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .scoreboard-header {
+      background: var(--accent2);
+      display: flex;
+      padding: 10px 14px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+    .scoreboard-row {
+      display: flex;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      transition: background 0.1s;
+    }
+    .scoreboard-row:last-child { border-bottom: none; }
+    .scoreboard-row.top { background: rgba(245,166,35,0.07); }
+    .sb-rank { width: 32px; font-size: 1rem; }
+    .sb-name { flex: 1; font-weight: 600; }
+    .sb-score { font-size: 1.1rem; font-weight: 800; color: var(--gold); min-width: 60px; text-align: right; }
+    .sb-delta { font-size: 0.8rem; min-width: 55px; text-align: right; }
+    .sb-delta.pos { color: var(--green); }
+    .sb-delta.neg { color: var(--red); }
+    .sb-delta.zero { color: var(--muted); }
+
+    /* History toggle */
+    .history-section { margin-top: 8px; }
+    .history-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 10px;
+      cursor: pointer;
+      text-decoration: underline;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      margin-top: 8px;
+      display: none;
+    }
+    .history-table.open { display: table; }
+    .history-table th {
+      background: var(--accent2);
+      padding: 7px 8px;
+      text-align: center;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .history-table td {
+      padding: 7px 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .history-table tr:last-child td { border-bottom: none; }
+    .history-table td.hit { color: var(--green); }
+    .history-table td.miss { color: var(--red); }
+
+    /* Finish screen */
+    .podium {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 12px;
+      margin: 24px 0 28px;
+    }
+    .podium-place {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .podium-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .place-1 .podium-avatar { background: var(--gold); font-size: 1.8rem; width: 64px; height: 64px; }
+    .place-2 .podium-avatar { background: #b0b7c3; }
+    .place-3 .podium-avatar { background: #cd7f32; }
+    .podium-block {
+      width: 60px;
+      border-radius: 6px 6px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #1a1a2e;
+    }
+    .place-1 .podium-block { height: 80px; background: var(--gold); width: 72px; font-size: 1.3rem; }
+    .place-2 .podium-block { height: 60px; background: #b0b7c3; }
+    .place-3 .podium-block { height: 44px; background: #cd7f32; }
+    .podium-name { font-size: 0.75rem; color: var(--muted); text-align: center; max-width: 70px; word-break: break-word; }
+
+    .final-list {
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .final-row {
+      display: flex;
+      align-items: center;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .final-row:last-child { border-bottom: none; }
+    .final-rank { font-size: 1.3rem; width: 30px; }
+    .final-name { flex: 1; font-weight: 600; }
+    .final-score { font-size: 1.2rem; font-weight: 800; color: var(--gold); }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    /* Bid sum warning */
+    .bid-warning {
+      background: rgba(233,69,96,0.12);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .bid-ok {
+      background: rgba(39,174,96,0.1);
+      border: 1px solid var(--green);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: var(--green);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    /* Phase indicator */
+    .phase-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+      justify-content: center;
+    }
+    .phase-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+    .phase-dot.active { background: var(--accent); }
+    .phase-dot.done   { background: var(--green); }
+  </style>
+</head>
+<body>
+
+<!-- SETUP SCREEN -->
+<div id="screen-setup" class="screen active">
+  <div class="logo">🧙</div>
+  <h1>WIZARD</h1>
+  <p class="subtitle">Score Tracker</p>
+
+  <div class="input-group">
+    <label>Anzahl Spieler</label>
+    <select id="player-count" onchange="updatePlayerInputs()" style="width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-size:1.1rem;padding:12px 14px;outline:none;-webkit-appearance:none;">
+      <option value="3">3 Spieler</option>
+      <option value="4" selected>4 Spieler</option>
+      <option value="5">5 Spieler</option>
+      <option value="6">6 Spieler</option>
+    </select>
+  </div>
+
+  <div class="player-inputs" id="player-inputs"></div>
+
+  <button class="btn gold" onclick="startGame()">Spiel starten</button>
+</div>
+
+<!-- BIDDING SCREEN -->
+<div id="screen-bidding" class="screen">
+  <div class="round-header">
+    <div>
+      <div class="round-info" id="bid-round-label">Runde 1</div>
+      <div class="round-sub" id="bid-cards-label">1 Karte pro Spieler</div>
+    </div>
+    <div class="total-bids-display">
+      Gesamt Stiche<br>
+      <span id="bid-total-display">0 / 1</span>
+    </div>
+  </div>
+
+  <h2>Schätzungen</h2>
+
+  <div id="bid-warning-box"></div>
+  <div id="bid-player-cards"></div>
+
+  <button class="btn" id="btn-bid-next" onclick="submitBids()">Weiter zu Ergebnissen</button>
+  <button class="btn secondary" onclick="goBack()" id="btn-bid-back">Vorherige Runde zurücksetzen</button>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div id="screen-results" class="screen">
+  <div class="round-header">
+    <div>
+      <div class="round-info" id="res-round-label">Runde 1</div>
+      <div class="round-sub" id="res-cards-label">1 Karte pro Spieler</div>
+    </div>
+  </div>
+
+  <h2>Erzielte Stiche</h2>
+
+  <div id="res-warning-box"></div>
+  <div id="res-player-cards"></div>
+
+  <button class="btn" id="btn-res-next" onclick="submitResults()">Punkte berechnen</button>
+  <button class="btn ghost" onclick="backToBidding()">Zurück zu Schätzungen</button>
+</div>
+
+<!-- SCORE SCREEN (after each round) -->
+<div id="screen-score" class="screen">
+  <div class="round-header">
+    <div>
+      <div class="round-info" id="score-round-label">Nach Runde 1</div>
+      <div class="round-sub" id="score-rounds-left">14 Runden verbleibend</div>
+    </div>
+  </div>
+
+  <h2>Rundenauswertung</h2>
+  <div id="round-results-list"></div>
+
+  <div class="divider"></div>
+
+  <h2>Punktestand</h2>
+  <div class="scoreboard" id="scoreboard"></div>
+
+  <div class="history-section">
+    <button class="history-toggle" onclick="toggleHistory()">Rundenhistorie anzeigen ▾</button>
+    <table class="history-table" id="history-table">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:20px;">
+    <button class="btn gold" id="btn-next-round" onclick="nextRound()">Nächste Runde</button>
+    <button class="btn ghost" onclick="undoLastRound()">Runde rückgängig machen</button>
+  </div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div id="screen-final" class="screen">
+  <div class="logo">🏆</div>
+  <h1>SPIELENDE</h1>
+  <p class="subtitle">Endauswertung</p>
+
+  <div class="podium" id="final-podium"></div>
+
+  <h2>Endergebnis</h2>
+  <div class="final-list" id="final-list"></div>
+
+  <button class="btn gold" style="margin-top:24px;" onclick="restartGame()">Neues Spiel</button>
+</div>
+
+<script>
+// ── State ──────────────────────────────────────────────────────────────
+let state = {
+  players: [],
+  totalRounds: 0,
+  currentRound: 1,
+  scores: [],       // cumulative scores per player
+  history: [],      // [{bids, won, points}] per round
+  bids: [],         // current round bids (temp)
+  won: [],          // current round won (temp)
+};
+
+// ── Setup ──────────────────────────────────────────────────────────────
+function updatePlayerInputs() {
+  const n = parseInt(document.getElementById('player-count').value);
+  const container = document.getElementById('player-inputs');
+  container.innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    const existing = container.querySelectorAll('input')[i];
+    const val = existing ? existing.value : `Spieler ${i+1}`;
+    container.innerHTML += `
+      <div class="player-row">
+        <div class="num">${i+1}</div>
+        <input type="text" placeholder="Name Spieler ${i+1}" value="${val}" id="pname-${i}" />
+      </div>`;
+  }
+}
+
+function startGame() {
+  const n = parseInt(document.getElementById('player-count').value);
+  const players = [];
+  for (let i = 0; i < n; i++) {
+    const v = document.getElementById(`pname-${i}`).value.trim();
+    players.push(v || `Spieler ${i+1}`);
+  }
+  state.players = players;
+  state.totalRounds = Math.floor(60 / n);
+  state.scores = new Array(n).fill(0);
+  state.history = [];
+  state.currentRound = 1;
+  showBiddingScreen();
+}
+
+// ── Navigation ──────────────────────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function showBiddingScreen() {
+  state.bids = new Array(state.players.length).fill(0);
+  renderBiddingScreen();
+  showScreen('screen-bidding');
+}
+
+function renderBiddingScreen() {
+  const r = state.currentRound;
+  const maxTricks = r;
+  document.getElementById('bid-round-label').textContent = `Runde ${r}`;
+  document.getElementById('bid-cards-label').textContent = `${r} Karte${r>1?'n':''} pro Spieler`;
+  document.getElementById('btn-bid-back').style.display = r === 1 ? 'none' : 'block';
+
+  const container = document.getElementById('bid-player-cards');
+  container.innerHTML = '';
+  state.players.forEach((name, i) => {
+    container.innerHTML += `
+      <div class="player-card">
+        <div class="player-card-header">
+          <div class="player-name-badge">${name}</div>
+          <div class="player-score-badge">Punkte: <strong>${state.scores[i]}</strong></div>
+        </div>
+        <div class="input-col">
+          <label>Geschätzte Stiche</label>
+          <div class="stepper">
+            <button onclick="changeBid(${i},-1)">−</button>
+            <div class="val" id="bid-val-${i}">0</div>
+            <button onclick="changeBid(${i},1)">+</button>
+          </div>
+        </div>
+      </div>`;
+  });
+  updateBidWarning();
+}
+
+function changeBid(i, delta) {
+  const max = state.currentRound;
+  state.bids[i] = Math.max(0, Math.min(max, state.bids[i] + delta));
+  document.getElementById(`bid-val-${i}`).textContent = state.bids[i];
+  updateBidWarning();
+}
+
+function updateBidWarning() {
+  const total = state.bids.reduce((a,b) => a+b, 0);
+  const max = state.currentRound;
+  const box = document.getElementById('bid-warning-box');
+  document.getElementById('bid-total-display').textContent = `${total} / ${max}`;
+  if (total === max) {
+    box.innerHTML = `<div class="bid-ok">Gesamt = ${total} — gleich wie Stiche! Letzte/r muss anders schätzen.</div>`;
+  } else {
+    box.innerHTML = '';
+  }
+}
+
+function submitBids() {
+  showResultsScreen();
+}
+
+function showResultsScreen() {
+  state.won = new Array(state.players.length).fill(0);
+  renderResultsScreen();
+  showScreen('screen-results');
+}
+
+function renderResultsScreen() {
+  const r = state.currentRound;
+  document.getElementById('res-round-label').textContent = `Runde ${r}`;
+  document.getElementById('res-cards-label').textContent = `${r} Karte${r>1?'n':''} pro Spieler`;
+
+  const container = document.getElementById('res-player-cards');
+  container.innerHTML = '';
+  state.players.forEach((name, i) => {
+    container.innerHTML += `
+      <div class="player-card">
+        <div class="player-card-header">
+          <div class="player-name-badge">${name}</div>
+          <div class="player-score-badge">Geschätzt: <strong>${state.bids[i]}</strong></div>
+        </div>
+        <div class="input-col">
+          <label>Erzielte Stiche</label>
+          <div class="stepper">
+            <button onclick="changeWon(${i},-1)">−</button>
+            <div class="val" id="won-val-${i}">0</div>
+            <button onclick="changeWon(${i},1)">+</button>
+          </div>
+        </div>
+      </div>`;
+  });
+  updateWonWarning();
+}
+
+function changeWon(i, delta) {
+  const max = state.currentRound;
+  state.won[i] = Math.max(0, Math.min(max, state.won[i] + delta));
+  document.getElementById(`won-val-${i}`).textContent = state.won[i];
+  updateWonWarning();
+}
+
+function updateWonWarning() {
+  const total = state.won.reduce((a,b) => a+b, 0);
+  const max = state.currentRound;
+  const box = document.getElementById('res-warning-box');
+  if (total !== max) {
+    box.innerHTML = `<div class="bid-warning">Summe der Stiche: ${total} — muss ${max} ergeben!</div>`;
+    document.getElementById('btn-res-next').disabled = true;
+  } else {
+    box.innerHTML = `<div class="bid-ok">Summe stimmt: ${total} Stiche ✓</div>`;
+    document.getElementById('btn-res-next').disabled = false;
+  }
+}
+
+function submitResults() {
+  const points = calcPoints();
+  const roundData = {
+    bids: [...state.bids],
+    won: [...state.won],
+    points: points,
+  };
+  state.history.push(roundData);
+  points.forEach((p, i) => { state.scores[i] += p; });
+  showScoreScreen();
+}
+
+function calcPoints() {
+  return state.players.map((_, i) => {
+    const bid = state.bids[i];
+    const won = state.won[i];
+    if (bid === won) return 20 + 10 * won;
+    return -10 * Math.abs(bid - won);
+  });
+}
+
+function backToBidding() {
+  showScreen('screen-bidding');
+}
+
+function goBack() {
+  if (state.currentRound > 1) {
+    undoLastRound();
+    showBiddingScreen();
+  }
+}
+
+// ── Score Screen ──────────────────────────────────────────────────────
+function showScoreScreen() {
+  const r = state.currentRound;
+  const last = state.history[state.history.length - 1];
+  document.getElementById('score-round-label').textContent = `Nach Runde ${r}`;
+  const left = state.totalRounds - r;
+  document.getElementById('score-rounds-left').textContent =
+    left > 0 ? `${left} Runde${left>1?'n':''} verbleibend` : 'Letzte Runde gespielt!';
+
+  // Round results
+  const list = document.getElementById('round-results-list');
+  list.innerHTML = '';
+  state.players.forEach((name, i) => {
+    const bid = last.bids[i];
+    const won = last.won[i];
+    const pts = last.points[i];
+    const ok = bid === won;
+    list.innerHTML += `
+      <div class="result-card ${ok ? 'success' : 'fail'}">
+        <div class="result-left">
+          <div class="result-player">${name}</div>
+          <div class="result-detail">Geschätzt ${bid} · Erzielt ${won}</div>
+        </div>
+        <div class="result-points">${pts > 0 ? '+' : ''}${pts}</div>
+      </div>`;
+  });
+
+  renderScoreboard();
+  renderHistory();
+
+  document.getElementById('btn-next-round').textContent =
+    r >= state.totalRounds ? 'Endergebnis anzeigen' : 'Nächste Runde';
+
+  showScreen('screen-score');
+}
+
+function renderScoreboard() {
+  const sorted = state.players.map((name, i) => ({
+    name, score: state.scores[i], idx: i,
+    delta: state.history[state.history.length - 1].points[i],
+  })).sort((a, b) => b.score - a.score);
+
+  const sb = document.getElementById('scoreboard');
+  sb.innerHTML = `
+    <div class="scoreboard-header">
+      <div style="width:32px">Pl.</div>
+      <div style="flex:1">Name</div>
+      <div style="min-width:55px;text-align:right">Runde</div>
+      <div style="min-width:60px;text-align:right">Gesamt</div>
+    </div>`;
+
+  const medals = ['🥇','🥈','🥉'];
+  sorted.forEach((p, rank) => {
+    const isTop = rank === 0;
+    const deltaClass = p.delta > 0 ? 'pos' : p.delta < 0 ? 'neg' : 'zero';
+    const deltaStr = p.delta > 0 ? `+${p.delta}` : `${p.delta}`;
+    sb.innerHTML += `
+      <div class="scoreboard-row ${isTop ? 'top' : ''}">
+        <div class="sb-rank">${medals[rank] || (rank+1)+'.'}</div>
+        <div class="sb-name">${p.name}</div>
+        <div class="sb-delta ${deltaClass}">${deltaStr}</div>
+        <div class="sb-score">${p.score}</div>
+      </div>`;
+  });
+}
+
+function renderHistory() {
+  const table = document.getElementById('history-table');
+  const thead = table.querySelector('thead');
+  const tbody = table.querySelector('tbody');
+
+  thead.innerHTML = `<tr><th>Rd</th>${state.players.map(n => `<th>${n.substring(0,6)}</th>`).join('')}</tr>`;
+
+  tbody.innerHTML = '';
+  state.history.forEach((rd, ri) => {
+    const cells = rd.points.map((p, i) => {
+      const cls = rd.bids[i] === rd.won[i] ? 'hit' : 'miss';
+      return `<td class="${cls}">${p > 0 ? '+' : ''}${p}</td>`;
+    }).join('');
+    tbody.innerHTML += `<tr><td>${ri+1}</td>${cells}</tr>`;
+  });
+
+  // Total row
+  const totals = state.scores.map(s => `<td><strong>${s}</strong></td>`).join('');
+  tbody.innerHTML += `<tr style="border-top:2px solid var(--border)"><td><strong>∑</strong></td>${totals}</tr>`;
+}
+
+function toggleHistory() {
+  const t = document.getElementById('history-table');
+  t.classList.toggle('open');
+  const btn = document.querySelector('.history-toggle');
+  btn.textContent = t.classList.contains('open')
+    ? 'Rundenhistorie ausblenden ▴'
+    : 'Rundenhistorie anzeigen ▾';
+}
+
+function nextRound() {
+  if (state.currentRound >= state.totalRounds) {
+    showFinalScreen();
+  } else {
+    state.currentRound++;
+    showBiddingScreen();
+  }
+}
+
+function undoLastRound() {
+  if (state.history.length === 0) return;
+  const last = state.history.pop();
+  last.points.forEach((p, i) => { state.scores[i] -= p; });
+  if (state.currentRound > 1) state.currentRound--;
+  showBiddingScreen();
+}
+
+// ── Final Screen ──────────────────────────────────────────────────────
+function showFinalScreen() {
+  const sorted = state.players.map((name, i) => ({
+    name, score: state.scores[i],
+  })).sort((a, b) => b.score - a.score);
+
+  const emojis = ['🥇','🥈','🥉'];
+  const avatars = ['👑','🎩','🎭','🪄','⭐','🎯'];
+
+  // Podium (top 3)
+  const podium = document.getElementById('final-podium');
+  const positions = sorted.length >= 3 ? [sorted[1], sorted[0], sorted[2]] : [sorted[0]];
+  const posClasses = sorted.length >= 3 ? ['place-2','place-1','place-3'] : ['place-1'];
+  podium.innerHTML = '';
+  positions.forEach((p, i) => {
+    const cls = posClasses[i];
+    const rank = sorted.indexOf(p);
+    podium.innerHTML += `
+      <div class="podium-place ${cls}">
+        <div class="podium-avatar">${avatars[rank] || '⭐'}</div>
+        <div class="podium-name">${p.name}</div>
+        <div class="podium-block">${p.score}</div>
+      </div>`;
+  });
+
+  // Full list
+  const list = document.getElementById('final-list');
+  list.innerHTML = '';
+  sorted.forEach((p, rank) => {
+    list.innerHTML += `
+      <div class="final-row">
+        <div class="final-rank">${emojis[rank] || (rank+1)+'.'}</div>
+        <div class="final-name">${p.name}</div>
+        <div class="final-score">${p.score}</div>
+      </div>`;
+  });
+
+  showScreen('screen-final');
+}
+
+function restartGame() {
+  showScreen('screen-setup');
+}
+
+// ── Init ──────────────────────────────────────────────────────────────
+updatePlayerInputs();
+</script>
+</body>
+</html>
